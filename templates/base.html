@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Demandas FS Consultores{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <img src="{{ url_for('static', filename='iconFS.jpg') }}" alt="Logo FS Consultores" class="brand-logo">
+            <div class="brand-text">
+                <span class="brand-name">FS Consultores</span>
+                <span class="brand-subtitle">Central de Demandas</span>
+            </div>
+        </div>
+        {% if session.get('user_id') %}
+            <nav class="nav">
+                {% if session.get('is_admin') %}
+                    <a href="{{ url_for('admin_dashboard') }}">📊 Painel Administrativo</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard') }}">📋 Minhas Demandas</a>
+                    <a href="{{ url_for('new_demand') }}">➕ Nova Demanda</a>
+                {% endif %}
+                <span class="user-name">👤 {{ session.get('full_name') }}</span>
+                <a href="{{ url_for('logout') }}">🚪 Sair</a>
+            </nav>
+        {% endif %}
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-wrap">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Minhas Demandas{% endblock %}
+{% block content %}
+<section class="header-row">
+    <h1>Minhas Demandas</h1>
+    <a class="button" href="{{ url_for('new_demand') }}">Abrir nova demanda</a>
+</section>
+
+<section class="card">
+    {% if demands %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tipo</th>
+                    <th>Subcategoria</th>
+                    <th>Urgência</th>
+                    <th>Prazo desejado</th>
+                    <th>Responsável</th>
+                    <th>Status</th>
+                    <th>Resposta do admin</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for demand in demands %}
+                    <tr>
+                        <td>#{{ demand.id }}</td>
+                        <td>{{ demand.category }}</td>
+                        <td>{{ demand.subcategory }}</td>
+                        <td>{{ demand.urgency }}</td>
+                        <td>{{ demand.desired_deadline | date_br }}</td>
+                        <td>{{ demand.responsible or 'Não definido' }}</td>
+                        <td><span class="status">{{ demand.status }}</span></td>
+                        <td>{{ demand.admin_response or '-' }}</td>
+                    </tr>
+                    <tr class="description-row">
+                        <td colspan="8"><strong>Descrição:</strong> {{ demand.description }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Você ainda não abriu nenhuma demanda.</p>
+    {% endif %}
+</section>
+{% endblock %}

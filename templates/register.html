@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Cadastro - FS Consultores{% endblock %}
+{% block content %}
+<section class="card auth-card">
+    <h1>Criar conta</h1>
+    <form method="post" class="form-grid">
+        <label>Nome completo do funcionário
+            <input type="text" name="full_name" required>
+        </label>
+        <label>Email
+            <input type="email" name="email" required>
+        </label>
+        <label>Senha
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Cadastrar</button>
+    </form>
+    <p class="small">Já possui conta? <a href="{{ url_for('login') }}">Entrar</a></p>
+</section>
+{% endblock %}

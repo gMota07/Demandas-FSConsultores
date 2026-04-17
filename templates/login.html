@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Login - FS Consultores{% endblock %}
+{% block content %}
+<section class="card auth-card">
+    <h1>Entrar no sistema</h1>
+    <form method="post" class="form-grid">
+        <label>Email
+            <input type="email" name="email" required>
+        </label>
+        <label>Senha
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Entrar</button>
+    </form>
+    <p class="small">Não possui conta? <a href="{{ url_for('register') }}">Criar conta</a></p>
+</section>
+{% endblock %}

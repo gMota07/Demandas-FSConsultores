@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Nova Demanda{% endblock %}
+{% block content %}
+<section class="card demand-card">
+    <h1>Abrir nova demanda</h1>
+    <form method="post" class="form-grid">
+        <label>Tipo de solicitação
+            <select name="category" id="category" required>
+                <option value="">Selecione...</option>
+                {% for category in categories.keys() %}
+                    <option value="{{ category }}">{{ category }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Subcategoria
+            <select name="subcategory" id="subcategory" required>
+                <option value="">Selecione o tipo primeiro...</option>
+            </select>
+        </label>
+
+        <label>Nível de urgência
+            <select name="urgency" required>
+                <option value="">Selecione...</option>
+                {% for urgency in urgency_options %}
+                    <option value="{{ urgency }}">{{ urgency }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Prazo desejado
+            <input type="date" name="desired_deadline" required>
+        </label>
+
+        <label class="full-width">Descrição da demanda
+            <textarea name="description" rows="5" required></textarea>
+        </label>
+
+        <button type="submit">Enviar demanda</button>
+    </form>
+</section>
+
+<script>
+    const categories = {{ categories|tojson }};
+    const categorySelect = document.getElementById("category");
+    const subcategorySelect = document.getElementById("subcategory");
+
+    categorySelect.addEventListener("change", () => {
+        const selected = categorySelect.value;
+        const subcategories = categories[selected] || [];
+
+        subcategorySelect.innerHTML = '<option value="">Selecione...</option>';
+        subcategories.forEach((sub) => {
+            const option = document.createElement("option");
+            option.value = sub;
+            option.textContent = sub;
+            subcategorySelect.appendChild(option);
+        });
+    });
+</script>
+{% endblock %}

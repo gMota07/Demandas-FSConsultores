@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Gerenciar Demanda{% endblock %}
+{% block content %}
+<section class="header-row">
+    <h1>Demanda #{{ demand.id }}</h1>
+    <a class="button" href="{{ url_for('admin_dashboard') }}">Voltar ao painel</a>
+</section>
+
+<section class="card">
+    <h2>Detalhes</h2>
+    <p><strong>Funcionário:</strong> {{ demand.full_name }} ({{ demand.email }})</p>
+    <p><strong>Categoria:</strong> {{ demand.category }}</p>
+    <p><strong>Subcategoria:</strong> {{ demand.subcategory }}</p>
+    <p><strong>Urgência:</strong> {{ demand.urgency }}</p>
+    <p><strong>Prazo desejado:</strong> {{ demand.desired_deadline | date_br }}</p>
+    <p><strong>Responsável:</strong> {{ demand.responsible or 'Não definido' }}</p>
+    <p><strong>Descrição:</strong> {{ demand.description }}</p>
+    <p><strong>Status atual:</strong> {{ demand.status }}</p>
+</section>
+
+<section class="card">
+    <h2>Atualizar resposta</h2>
+    <form method="post" class="form-grid">
+        <label>Status
+            <select name="status" required>
+                {% for status in status_options %}
+                    <option value="{{ status }}" {% if status == demand.status %}selected{% endif %}>{{ status }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Responsável
+            <select name="responsible" required>
+                <option value="" disabled {% if not demand.responsible %}selected{% endif %}>Selecione...</option>
+                {% for responsible in responsible_options %}
+                    <option value="{{ responsible }}" {% if responsible == demand.responsible %}selected{% endif %}>{{ responsible }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label class="full-width">Descrição da resposta (admin)
+            <textarea name="admin_response" rows="5">{{ demand.admin_response or '' }}</textarea>
+        </label>
+
+        <button type="submit">Salvar atualização</button>
+    </form>
+</section>
+{% endblock %}

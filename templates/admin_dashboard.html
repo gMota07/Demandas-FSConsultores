@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Painel Admin{% endblock %}
+{% block content %}
+<section class="header-row">
+    <h1>Painel Administrativo</h1>
+</section>
+
+<section class="card">
+    <h2>Dashboard Power BI</h2>
+    {% if powerbi_embed_url %}
+        <iframe
+            class="powerbi-frame"
+            src="{{ powerbi_embed_url }}"
+            title="Dashboard Power BI"
+            frameborder="0"
+            allowfullscreen>
+        </iframe>
+    {% else %}
+        <p>Defina a variável de ambiente <code>POWERBI_EMBED_URL</code> para exibir o dashboard.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Demandas de usuários</h2>
+    {% if demands %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Funcionário</th>
+                    <th>Categoria</th>
+                    <th>Urgência</th>
+                    <th>Status</th>
+                    <th>Responsável</th>
+                    <th>Prazo</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for demand in demands %}
+                    <tr>
+                        <td>#{{ demand.id }}</td>
+                        <td>{{ demand.full_name }}</td>
+                        <td>{{ demand.category }}</td>
+                        <td>{{ demand.urgency }}</td>
+                        <td>{{ demand.status }}</td>
+                        <td>{{ demand.responsible or 'Não definido' }}</td>
+                        <td>{{ demand.desired_deadline | date_br }}</td>
+                        <td><a class="button small-btn" href="{{ url_for('admin_demand_detail', demand_id=demand.id) }}">Gerenciar</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhuma demanda cadastrada.</p>
+    {% endif %}
+</section>
+{% endblock %}
