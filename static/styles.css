@@ -212,3 +212,87 @@ th {
 .small {
     color: #5f6368;
 }
+
+.text-error {
+    color: #b71c1c;
+}
+
+.kpi-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.kpi-card {
+    background: #f8faff;
+    border: 1px solid #e6ebf5;
+    border-radius: 10px;
+    padding: 14px;
+    display: grid;
+    gap: 4px;
+}
+
+.kpi-label {
+    color: #5f6368;
+    font-size: 13px;
+}
+
+.kpi-value {
+    color: #1f2a44;
+    font-size: 26px;
+    line-height: 1.1;
+}
+
+.chart-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chart-card {
+    border: 1px solid #ebeff6;
+    border-radius: 10px;
+    padding: 12px;
+    min-height: 320px;
+}
+
+.chart-card h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    height: 250px !important;
+}
+
+.chart-card-wide {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.filters-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: end;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.inline-form {
+    margin: 0;
+}
+
+.inline-form select {
+    padding: 6px 8px;
+    min-width: 130px;
+}

@@ -27,6 +27,8 @@ Sistema interno para abertura e acompanhamento de demandas, com perfis de usuár
    - `ADMIN_EMAIL` (padrao: `admin@fs.local`)
    - `ADMIN_PASSWORD` (padrao: `admin123`)
    - `POWERBI_EMBED_URL` (URL de embed do dashboard)
+   - `GOOGLE_SHEET_URL` (URL publica da planilha, inclusive formato `pubhtml`)
+   - `GOOGLE_SHEET_CSV_URL` (URL CSV publica do Google Sheets para alimentar o painel admin)
 4. Rodar a aplicação:
    - `python app.py`
 5. Abrir no navegador:
